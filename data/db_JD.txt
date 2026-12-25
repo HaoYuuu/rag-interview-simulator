@@ -1,0 +1,762 @@
+[
+  {
+    "id": "JD_001",
+    "role": "Senior Python Backend Engineer (SaaS/Microservices)",
+    "company_type": "高成長新創 (SaaS Product)",
+    "description": "我們正在尋找資深後端工程師加入核心團隊，負責設計與開發高併發的 SaaS 平台。你將參與從單體架構轉型為微服務的過程，並致力於提升系統的穩定性與擴展性。",
+    "responsibilities": [
+      "設計並開發基於 Python (FastAPI) 的高效能 RESTful API。",
+      "參與微服務架構設計，拆分現有的 Monolith 系統。",
+      "優化資料庫效能 (PostgreSQL) 與快取機制 (Redis)。",
+      "建立 CI/CD 流程，協助團隊落實自動化測試。",
+      "指導 (Mentor) 資淺工程師，進行 Code Review。"
+    ],
+    "requirements": {
+      "must_have": [
+        "5 年以上 Python 後端開發經驗。",
+        "精通 FastAPI 或 Flask 框架。",
+        "熟悉關聯式資料庫 (PostgreSQL/MySQL) 與 Query 優化。",
+        "熟悉 Docker 容器化技術與 Kubernetes (K8s) 基本操作。",
+        "具備 Unit Test 與 Integration Test 撰寫習慣。"
+      ],
+      "nice_to_have": [
+        "具備 AWS 或 GCP 雲端架構設計經驗。",
+        "熟悉 Message Queue (RabbitMQ/Kafka) 處理非同步任務。",
+        "有微服務 (Microservices) 實戰經驗 (gRPC, Service Mesh)。",
+        "貢獻過 Open Source 專案。"
+      ]
+    },
+    "culture_fit": [
+      "樂於分享技術，擁抱開源文化。",
+      "具備創業精神，能適應快速變動的需求。",
+      "重視程式碼品質 (Clean Code)。"
+    ]
+  },
+  {
+    "id": "JD_002",
+    "role": "Python Backend Engineer (FinTech/Data)",
+    "company_type": "金融科技 (FinTech)",
+    "description": "我們專注於高頻交易與金融數據分析。此職位需要對數據的正確性有極高要求，並確保系統在高負載下的低延遲表現。",
+    "responsibilities": [
+      "維護與開發金融交易核心系統。",
+      "串接各國交易所 API，處理即時報價數據。",
+      "設計高可用 (HA) 的資料庫架構。",
+      "與 Quant (量化研究員) 合作，將交易策略落地為生產環境程式碼。"
+    ],
+    "requirements": {
+      "must_have": [
+        "熟悉 Python 及其非同步編程 (Asyncio)。",
+        "熟悉 Django 框架與 Django ORM。",
+        "對資料庫 Transaction (ACID) 有深入理解。",
+        "熟悉 Linux 環境操作與 Shell Script。",
+        "重視資安開發規範 (OWASP Top 10)。"
+      ],
+      "nice_to_have": [
+        "具備 Golang 開發經驗 (部分模組使用 Go)。",
+        "熟悉 Time-series DB (如 InfluxDB, TimescaleDB)。",
+        "了解金融商品（股票、期貨、加密貨幣）基本知識。"
+      ]
+    },
+    "culture_fit": [
+      "細心、對數字敏感。",
+      "極高的誠信與職業道德標準。",
+      "能夠在壓力下保持冷靜 (High Pressure Environment)。"
+    ]
+  },
+  {
+    "id": "JD_003",
+    "role": "AI Application Backend Engineer",
+    "company_type": "AI 應用/數據公司",
+    "description": "我們致力於將生成式 AI (LLM) 導入企業應用。你需要負責搭建 AI 模型與前端應用之間的橋樑，處理 Prompt Engineering 管理與 RAG 系統建置。",
+    "responsibilities": [
+      "開發支援 AI 模型推論的後端 API。",
+      "建置 RAG (Retrieval-Augmented Generation) 流程，管理 Vector DB。",
+      "串接 OpenAI/Anthropic API 或地端 LLM 模型。",
+      "處理大量非結構化數據 (PDF, Text) 的 ETL 流程。"
+    ],
+    "requirements": {
+      "must_have": [
+        "熟悉 Python 後端開發 (FastAPI 尤佳)。",
+        "熟悉 LangChain 或 LlamaIndex 框架。",
+        "熟悉 Vector Database (Milvus, Pinecone, Qdrant, Chroma) 其中之一。",
+        "熟悉 WebSocket 實作 (用於串流輸出 AI 回應)。"
+      ],
+      "nice_to_have": [
+        "具備 Python 資料科學套件經驗 (Pandas, NumPy)。",
+        "了解 LLM 的微調 (Fine-tuning) 流程。",
+        "熟悉 Celery 處理耗時的推論任務。"
+      ]
+    },
+    "culture_fit": [
+      "對新技術充滿熱情，不僅限於後端，對 AI 有強烈好奇心。",
+      "具備快速學習能力 (Fast Learner)。"
+    ]
+  },
+  {
+    "id": "JD_004",
+    "role": "Python Fullstack Engineer (Backend Focus)",
+    "company_type": "數位接案/中小型軟體公司",
+    "description": "我們協助客戶開發各類型的 Web 應用。你需要具備獨立完成專案的能力，從後端 API 到簡單的前端介面調整。",
+    "responsibilities": [
+      "負責客戶專案的後端架構設計與開發。",
+      "協助前端工程師串接 API，必要時協助調整前端程式碼。",
+      "負責伺服器部署與維運 (VPS/Cloud)。",
+      "撰寫技術文件與使用手冊。"
+    ],
+    "requirements": {
+      "must_have": [
+        "熟悉 Python (Django/Flask) 開發。",
+        "具備基本的前端知識 (HTML/CSS/JavaScript, Vue.js 或 React)。",
+        "熟悉 Git 版本控制與協作流程。",
+        "能獨立完成 Nginx + Gunicorn/uWSGI 的部署設定。"
+      ],
+      "nice_to_have": [
+        "熟悉 GraphQL API 設計。",
+        "具備 Serverless (AWS Lambda) 開發經驗。",
+        "有接案或遠端工作經驗。"
+      ]
+    },
+    "culture_fit": [
+      "良好的溝通能力，能直接對接客戶需求。",
+      "時間管理能力強，能同時處理多個專案。"
+    ]
+  },
+  {
+    "id": "JD_005",
+    "role": "Backend Engineer (E-commerce/High Traffic)",
+    "company_type": "大型電商平台",
+    "description": "加入我們的核心結帳團隊，處理雙 11 等大型活動的高流量挑戰。你需要專注於效能優化、庫存扣減的準確性以及系統的高可用性。",
+    "responsibilities": [
+      "開發與維護電商後端系統 (訂單、商品、庫存)。",
+      "解決高併發下的 Race Condition 與資料一致性問題。",
+      "設計分散式快取策略與限流機制。",
+      "監控系統效能並進行排障 (Troubleshooting)。"
+    ],
+    "requirements": {
+      "must_have": [
+        "熟悉 Python，並有大型專案開發經驗。",
+        "精通 MySQL/MariaDB，具備分庫分表 (Sharding) 概念。",
+        "精通 Redis (Cache, Lock, Counter, Pub/Sub)。",
+        "熟悉 Elasticsearch 搜尋引擎的使用。"
+      ],
+      "nice_to_have": [
+        "熟悉 Golang (我們正在逐步將效能瓶頸模組轉為 Go)。",
+        "具備大規模分散式系統設計經驗。",
+        "熟悉 DevOps 工具 (Jenkins, GitLab CI, Terraform)。"
+      ]
+    },
+    "culture_fit": [
+      "數據導向 (Data-driven) 的決策模式。",
+      "抗壓性強，能接受 On-call 輪值。"
+    ]
+  },
+  {
+    "id": "JD_006",
+    "role": "Python Automation / DevOps Engineer",
+    "company_type": "跨國科技外商",
+    "description": "此職位介於 Backend 與 DevOps 之間。你將使用 Python 開發內部自動化工具、維運平台以及優化 CI/CD 流程。",
+    "responsibilities": [
+      "開發內部自動化維運平台 (Internal Developer Platform)。",
+      "撰寫 Python Script 自動化日常任務。",
+      "維護 Kubernetes Cluster 與 Cloud Infrastructure。",
+      "整合監控系統 (Prometheus/Grafana) 與告警機制。"
+    ],
+    "requirements": {
+      "must_have": [
+        "Python 腳本撰寫能力極強 (Scripting)。",
+        "熟悉 Flask 或 FastAPI (用於開發內部工具)。",
+        "精通 Linux 系統管理與網路協定 (TCP/IP, DNS, HTTP)。",
+        "熟悉 Terraform 或 Ansible 等 IaC 工具。"
+      ],
+      "nice_to_have": [
+        "具備公有雲 (AWS/Azure) 證照。",
+        "熟悉 Go 語言。",
+        "有 SRE (Site Reliability Engineering) 實踐經驗。"
+      ]
+    },
+    "culture_fit": [
+      "喜歡把重複的工作自動化 (Lazy in a good way)。",
+      "具備全英文溝通能力 (Global Team)。"
+    ]
+  },
+  {
+    "id": "JD_007",
+    "role": "Python Backend Engineer (Blockchain/Web3)",
+    "company_type": "區塊鏈/虛擬貨幣交易所",
+    "description": "我們是全球領先的加密貨幣錢包服務商。你需要負責鏈上數據的監聽、交易簽章的自動化處理，以及確保私鑰管理系統的絕對安全。",
+    "responsibilities": [
+      "開發與維護區塊鏈節點互動服務 (Web3.py, JSON-RPC)。",
+      "設計高併發的交易撮合引擎 (Matching Engine)。",
+      "實作冷熱錢包管理與資產對帳系統。",
+      "確保 API 的安全性，防範重放攻擊 (Replay Attack) 與 DDoS。"
+    ],
+    "requirements": {
+      "must_have": [
+        "熟悉 Python 非同步框架 (Sanic/FastAPI)。",
+        "了解區塊鏈基本原理 (UTXO vs Account Model, Gas Fee)。",
+        "熟悉密碼學基礎 (RSA, ECC, Hash Functions)。",
+        "具備關聯式資料庫與 Redis 開發經驗。"
+      ],
+      "nice_to_have": [
+        "熟悉 Solidity 智能合約開發。",
+        "有 Golang 或 Rust 開發經驗 (效能瓶頸優化)。",
+        "熟悉 DeFi 協定 (Uniswap, Aave)。"
+      ]
+    },
+    "culture_fit": [
+      "對去中心化金融 (DeFi) 有信仰。",
+      "極高的資安意識 (Paranoid about security)。"
+    ]
+  },
+  {
+    "id": "JD_008",
+    "role": "IoT Backend Engineer",
+    "company_type": "物聯網 (IoT)/智慧家居",
+    "description": "負責處理來自數百萬台智慧家電的即時數據。你需要搭建高吞吐量的 MQTT Broker 叢集，並處理時序資料 (Time-series Data) 的儲存與分析。",
+    "responsibilities": [
+      "搭建與維護 MQTT 訊息佇列 (EMQX/VerneMQ)。",
+      "開發 Python 後端以接收 Device 狀態回報。",
+      "優化時序資料庫 (InfluxDB/TimescaleDB) 的讀寫效能。",
+      "實作邊緣運算 (Edge Computing) 邏輯的雲端控制介面。"
+    ],
+    "requirements": {
+      "must_have": [
+        "熟悉 Python 網路編程 (Socket, TCP/IP, UDP)。",
+        "熟悉 MQTT 協定與 Message Queue 機制。",
+        "熟悉 NoSQL (MongoDB/Cassandra) 處理大數據。",
+        "具備 Asyncio 實戰經驗。"
+      ],
+      "nice_to_have": [
+        "熟悉 Raspberry Pi 或 Arduino 開發。",
+        "了解 CoAP 或 LwM2M 協定。",
+        "有 AWS IoT Core 或 Azure IoT Hub 使用經驗。"
+      ]
+    },
+    "culture_fit": [
+      "喜歡動手做硬體整合 (Maker 精神)。",
+      "能接受系統即使斷網也要有容錯機制。"
+    ]
+  },
+  {
+    "id": "JD_009",
+    "role": "Backend Engineer (MedTech/Healthcare)",
+    "company_type": "智慧醫療/遠距看診平台",
+    "description": "我們致力於改善醫療流程。你將負責處理敏感的病患資料 (PHI)，並串接醫院的舊有系統 (HIS/PACS)。系統穩定性與資料隱私是最高原則。",
+    "responsibilities": [
+      "開發符合 HIPAA/GDPR 規範的後端 API。",
+      "串接 HL7/FHIR 標準的醫療資料格式。",
+      "實作視訊看診功能的信令伺服器 (Signaling Server)。",
+      "確保資料傳輸與儲存的加密合規性。"
+    ],
+    "requirements": {
+      "must_have": [
+        "熟悉 Python (Django) 及其資安模組。",
+        "了解資料去識別化 (De-identification) 技術。",
+        "熟悉 RESTful API 設計與 OAuth2 授權流程。",
+        "具備嚴謹的單元測試與整合測試習慣。"
+      ],
+      "nice_to_have": [
+        "熟悉 DICOM 影像傳輸協定。",
+        "有 WebRTC 開發經驗。",
+        "了解醫療資訊交換標準 (FHIR)。"
+      ]
+    },
+    "culture_fit": [
+      "極度重視隱私與合規 (Compliance first)。",
+      "有耐心處理繁瑣的舊系統整合問題。"
+    ]
+  },
+  {
+    "id": "JD_010",
+    "role": "Game Server Engineer (Python)",
+    "company_type": "線上遊戲/手遊開發商",
+    "description": "負責手機遊戲的後端邏輯與多人連線機制。我們使用 Python 處理遊戲邏輯，並追求極致的即時互動體驗。",
+    "responsibilities": [
+      "使用 Python (Twisted/Tornado) 開發遊戲伺服器。",
+      "設計遊戲資料庫 Schema (Player Profile, Inventory, Guild)。",
+      "優化 WebSocket 連線以降低延遲 (Latency)。",
+      "開發後台管理工具 (GM Tools)。"
+    ],
+    "requirements": {
+      "must_have": [
+        "熟悉 Python 及其記憶體管理機制。",
+        "熟悉 WebSocket 或 Socket.IO。",
+        "熟悉 Redis 實作排行榜 (Leaderboard) 與快取。",
+        "了解 TCP 與 UDP 的差異與應用場景。"
+      ],
+      "nice_to_have": [
+        "熟悉 C++ (用於撰寫效能關鍵模組)。",
+        "有 Unity 或 Unreal Engine 串接經驗。",
+        "具備 Protobuf 序列化資料處理經驗。"
+      ]
+    },
+    "culture_fit": [
+      "熱愛遊戲，知道玩家在意什麼。",
+      "能適應遊戲上線時的高壓維運 (Live Ops)。"
+    ]
+  },
+  {
+    "id": "JD_011",
+    "role": "AdTech Backend Engineer",
+    "company_type": "數位廣告/RTB 即時競價平台",
+    "description": "廣告科技是效能的戰場。我們需要在 100ms 內完成廣告競價 (Real-Time Bidding)。你需要優化演算法與系統架構以榨乾 CPU 效能。",
+    "responsibilities": [
+      "維護 DSP (Demand-Side Platform) 核心競價引擎。",
+      "處理海量廣告 Log 數據 (TB 級別) 的 ETL。",
+      "優化 Python 程式碼效能，必要時改寫為 Cython。",
+      "設計使用者受眾標籤 (User Profiling) 系統。"
+    ],
+    "requirements": {
+      "must_have": [
+        "精通 Python 效能優化 (Profiling, Cython, PyPy)。",
+        "熟悉大數據處理工具 (Spark, Kafka, Hadoop)。",
+        "熟悉 Aerospike 或 Redis 等高效能 KV Store。",
+        "對演算法與資料結構有深厚基礎。"
+      ],
+      "nice_to_have": [
+        "熟悉 Golang 或 Scala。",
+        "了解廣告投遞協定 (OpenRTB)。",
+        "有 ClickHouse 使用經驗。"
+      ]
+    },
+    "culture_fit": [
+      "對 1ms 的延遲都很計較 (Performance obsessed)。",
+      "數據導向，一切以 A/B Test 結果說話。"
+    ]
+  },
+  {
+    "id": "JD_012",
+    "role": "Cyber Security Python Developer",
+    "company_type": "資安檢測/滲透測試公司",
+    "description": "我們開發自動化弱點掃描工具與威脅情資平台。你需要具備攻防思維，用 Python 寫出強大的檢測腳本。",
+    "responsibilities": [
+      "開發自動化滲透測試工具 (Automated Pen-testing tools)。",
+      "撰寫 POC (Proof of Concept) 驗證 CVE 漏洞。",
+      "維護威脅情資資料庫 (Threat Intelligence Platform)。",
+      "分析惡意程式行為並撰寫解毒腳本。"
+    ],
+    "requirements": {
+      "must_have": [
+        "精通 Python 腳本開發與正規表達式 (Regex)。",
+        "熟悉網路協定底層 (Scapy, Socket programming)。",
+        "了解常見 Web 漏洞 (OWASP Top 10) 原理。",
+        "熟悉 Linux Kernel 與系統呼叫。"
+      ],
+      "nice_to_have": [
+        "有 CTF 比賽經驗。",
+        "熟悉 Reverse Engineering (逆向工程)。",
+        "了解組合語言 (Assembly)。"
+      ]
+    },
+    "culture_fit": [
+      "具備駭客思維 (Think like an attacker)。",
+      "低調、專注技術研究。"
+    ]
+  },
+  {
+    "id": "JD_013",
+    "role": "Streaming/OTT Backend Engineer",
+    "company_type": "影音串流平台 (OTT)",
+    "description": "負責支撐百萬人在線觀看的影音平台。你需要處理影片轉檔、CDN 調度以及高併發的會員權限驗證。",
+    "responsibilities": [
+      "開發影片上傳與轉檔流程 (FFmpeg wrapper)。",
+      "設計 DRM (數位版權管理) 驗證 API。",
+      "優化 CDN 流量調度策略。",
+      "處理直播聊天室的高併發訊息。"
+    ],
+    "requirements": {
+      "must_have": [
+        "熟悉 Python 非同步框架。",
+        "熟悉 FFmpeg 指令與影片編碼格式 (H.264, H.265)。",
+        "熟悉 CDN 原理與 Signed URL 實作。",
+        "熟悉 Cloud Functions / Lambda 觸發轉檔任務。"
+      ],
+      "nice_to_have": [
+        "熟悉 HLS/DASH 串流協定。",
+        "有高流量直播系統開發經驗。",
+        "了解 AWS MediaConvert 或類似服務。"
+      ]
+    },
+    "culture_fit": [
+      "重視使用者體驗 (不卡頓)。",
+      "能隨時應對突發流量 (如熱門賽事直播)。"
+    ]
+  },
+  {
+    "id": "JD_014",
+    "role": "Python Crawler & Data Engineer",
+    "company_type": "大數據分析/輿情監測公司",
+    "description": "我們需要從網路上蒐集海量公開數據。你需要對抗各種反爬蟲機制 (Anti-scraping)，並維護穩定的資料管線。",
+    "responsibilities": [
+      "開發與維護分散式爬蟲系統 (Scrapy-Redis)。",
+      "破解各類驗證碼 (Captcha) 與動態載入網頁。",
+      "設計 ETL 流程 (Airflow) 清洗髒資料。",
+      "維護代理伺服器池 (Proxy Pool)。"
+    ],
+    "requirements": {
+      "must_have": [
+        "精通 Python 爬蟲框架 (Scrapy, Selenium, Playwright)。",
+        "熟悉 HTTP 協定與 Chrome DevTools 除錯。",
+        "熟悉 MongoDB 與 ElasticSearch。",
+        "具備反爬蟲對抗經驗 (IP 封鎖、JS 混淆)。"
+      ],
+      "nice_to_have": [
+        "熟悉 JS 逆向工程 (Reverse Engineering)。",
+        "有使用 OCR 識別驗證碼的經驗。",
+        "熟悉 Docker Compose 部署爬蟲叢集。"
+      ]
+    },
+    "culture_fit": [
+      "有耐心，喜歡解謎 (破解網站防護)。",
+      "具備法律意識，知道爬蟲的邊界。"
+    ]
+  },
+  {
+    "id": "JD_015",
+    "role": "Odoo Developer (Python ERP)",
+    "company_type": "企業資源規劃 (ERP) 系統商",
+    "description": "專注於 Odoo (Open Source ERP) 的二次開發。你需要深入理解企業商業邏輯（會計、庫存、人資），並用 Python 實作客製化模組。",
+    "responsibilities": [
+      "開發 Odoo 客製化模組 (Python + XML)。",
+      "與客戶溝通需求，將商業流程轉化為系統邏輯。",
+      "維護 PostgreSQL 資料庫與優化查詢。",
+      "撰寫 QWeb Report 報表。"
+    ],
+    "requirements": {
+      "must_have": [
+        "熟悉 Python 與 Odoo 框架架構。",
+        "熟悉 PostgreSQL 與 PL/pgSQL。",
+        "具備良好的會計或供應鏈管理 (SCM) 領域知識。",
+        "熟悉 Linux 伺服器部署。"
+      ],
+      "nice_to_have": [
+        "熟悉 JavaScript (Odoo 前端 OWL 框架)。",
+        "有 SAP 或 Oracle ERP 導入經驗。",
+        "具備 Docker 部署 Odoo 經驗。"
+      ]
+    },
+    "culture_fit": [
+      "重視商業邏輯勝過技術炫技。",
+      "善於溝通，能將技術語言轉譯給使用者聽。"
+    ]
+  },
+  {
+    "id": "JD_016",
+    "role": "Remote Senior Python Engineer (US Startup)",
+    "company_type": "美商新創 (Remote)",
+    "description": "這是一個 100% 遠端職位。我們是總部位於舊金山的 AI 新創。你需要具備全英文溝通能力，並習慣非同步 (Async) 的協作模式。",
+    "responsibilities": [
+      "與全球團隊協作，開發 Core API。",
+      "撰寫高品質的 Technical Spec (RFCs)。",
+      "參與 Code Review，確保程式碼風格一致。",
+      "負責部分 DevOps 工作 (Terraform, AWS)。"
+    ],
+    "requirements": {
+      "must_have": [
+        "精通 Python 與現代化框架 (FastAPI/Django)。",
+        "流利的英文聽說讀寫能力 (C1 Level)。",
+        "極強的自我管理與時間管理能力。",
+        "熟悉 TDD (Test-Driven Development)。"
+      ],
+      "nice_to_have": [
+        "有跨時區遠端工作經驗。",
+        "熟悉 Serverless 架構。",
+        "貢獻過知名的 Open Source 專案。"
+      ]
+    },
+    "culture_fit": [
+      "重視 Work-Life Balance 但產出高效。",
+      "主動溝通 (Over-communication)。"
+    ]
+  },
+  {
+    "id": "JD_017",
+    "role": "EdTech Backend Engineer",
+    "company_type": "線上教育平台",
+    "description": "負責線上課程平台的後端開發。你需要處理測驗系統、學習進度追蹤以及遊戲化 (Gamification) 機制。",
+    "responsibilities": [
+      "設計測驗與作業繳交系統的資料結構。",
+      "開發即時互動教室的後端 API。",
+      "實作積分、徽章等遊戲化邏輯。",
+      "串接第三方金流 (Stripe/PayPal) 與電子發票。"
+    ],
+    "requirements": {
+      "must_have": [
+        "熟悉 Django (因其豐富的 Admin 與 ORM 功能)。",
+        "熟悉 MySQL 資料庫。",
+        "了解 Cache 機制 (Memcached/Redis)。",
+        "熟悉 Celery 處理非同步任務 (如寄送證書)。"
+      ],
+      "nice_to_have": [
+        "熟悉 LTI (Learning Tools Interoperability) 標準。",
+        "有 Moodle 或 Open edX 開發經驗。",
+        "熟悉 ElasticSearch 全文檢索。"
+      ]
+    },
+    "culture_fit": [
+      "對教育有熱忱。",
+      "細心，重視使用者操作流程的順暢度。"
+    ]
+  },
+  {
+    "id": "JD_018",
+    "role": "Supply Chain/Logistics Python Engineer",
+    "company_type": "智慧物流/供應鏈管理",
+    "description": "我們利用演算法優化物流路徑。你需要串接地圖 API，並處理複雜的訂單排程演算法。",
+    "responsibilities": [
+      "整合 Google Maps / OpenStreetMap API 進行路徑規劃。",
+      "開發車隊管理系統 (Fleet Management) 後端。",
+      "優化派單演算法 (Traveling Salesman Problem)。",
+      "串接 ERP 系統同步庫存資訊。"
+    ],
+    "requirements": {
+      "must_have": [
+        "Python 邏輯能力強，熟悉演算法。",
+        "熟悉 PostGIS 等地理資訊資料庫。",
+        "熟悉 RESTful API 與 Webhook 串接。",
+        "熟悉 RabbitMQ 處理訂單狀態流轉。"
+      ],
+      "nice_to_have": [
+        "熟悉 OR-Tools 或其他最佳化求解器。",
+        "了解 GIS (Geographic Information System) 原理。",
+        "有物流產業經驗。"
+      ]
+    },
+    "culture_fit": [
+      "邏輯清晰，能處理複雜的邊界條件。",
+      "實事求是，解決實際運營問題。"
+    ]
+  },
+  {
+    "id": "JD_019",
+    "role": "Social Media Backend Engineer",
+    "company_type": "社群媒體/交友軟體",
+    "description": "負責處理龐大的社群互動數據。你需要設計推薦系統的資料流，並處理複雜的使用者關係 (Follow/Block)。",
+    "responsibilities": [
+      "設計 Feed 流 (動態牆) 的讀寫擴散策略 (Fan-out on write/read)。",
+      "維護圖形資料庫 (Neo4j) 處理社交關係。",
+      "優化圖片/影片上傳與壓縮流程。",
+      "實作即時通知系統 (Push Notification)。"
+    ],
+    "requirements": {
+      "must_have": [
+        "熟悉 Python 微服務架構。",
+        "熟悉 Graph DB (Neo4j) 或關聯式資料庫的遞迴查詢。",
+        "熟悉 Cassandra 或 DynamoDB 處理海量 Feed Data。",
+        "熟悉 Redis Set/ZSet 應用。"
+      ],
+      "nice_to_have": [
+        "具備推薦系統 (Recommendation System) 實作經驗。",
+        "熟悉 Firebase FCM 推播。",
+        "有高併發 (C10K) 系統調校經驗。"
+      ]
+    },
+    "culture_fit": [
+      "年輕化，懂社群梗。",
+      "能接受快速迭代 (Agile) 的開發節奏。"
+    ]
+  },
+  {
+    "id": "JD_020",
+    "role": "HR Tech / Payroll Backend Engineer",
+    "company_type": "人資系統 (SaaS)",
+    "description": "薪資計算是企業最核心的流程。你需要處理極度複雜的勞健保邏輯、稅務計算與考勤規則。系統容錯率為零。",
+    "responsibilities": [
+      "維護薪資計算引擎 (Rule Engine)。",
+      "開發考勤打卡 API 與工時統計。",
+      "生成各類報稅與銀行轉帳檔案。",
+      "確保 PII (個人識別資訊) 的加密儲存。"
+    ],
+    "requirements": {
+      "must_have": [
+        "Python 基礎扎實，代碼邏輯嚴謹。",
+        "熟悉浮點數運算 (Decimal) 避免精度誤差。",
+        "熟悉 Unit Test，覆蓋率要求 90% 以上。",
+        "熟悉 SQL Window Functions 進行複雜統計。"
+      ],
+      "nice_to_have": [
+        "熟悉勞基法相關規範。",
+        "有 Rule Engine (如 Drools) 概念。",
+        "熟悉 Excel/CSV 檔案的大量匯入匯出處理 (Pandas/OpenPyXL)。"
+      ]
+    },
+    "culture_fit": [
+      "極度細心，對數字有潔癖。",
+      "重視測試與驗證。"
+    ]
+  },
+  {
+    "id": "JD_021",
+    "role": "Python Backend Engineer (SI/Government)",
+    "company_type": "系統整合商 (SI) / 接政府標案",
+    "description": "負責政府機關的大型資訊系統開發。工作內容穩定，強調文件撰寫與流程合規 (Waterfall/Hybrid)。",
+    "responsibilities": [
+      "依照需求規格書 (RFP) 進行系統開發。",
+      "撰寫完整的 SD (System Design) 與 SA (System Analysis) 文件。",
+      "協助系統弱點掃描修補。",
+      "進行地端伺服器部署 (On-premise)。"
+    ],
+    "requirements": {
+      "must_have": [
+        "熟悉 Python (Flask/Django)。",
+        "具備撰寫標準技術文件的能力。",
+        "熟悉 SQL Server 或 Oracle 資料庫。",
+        "熟悉 Linux 基礎指令。"
+      ],
+      "nice_to_have": [
+        "有政府專案執行經驗。",
+        "熟悉 Java (需維護部分舊系統)。",
+        "具備 PMP 證照。"
+      ]
+    },
+    "culture_fit": [
+      "配合度高，能適應較僵化的流程。",
+      "穩定性高，不追求最新技術但求系統穩定。"
+    ]
+  },
+  {
+    "id": "JD_022",
+    "role": "Travel Tech / OTA Backend Engineer",
+    "company_type": "線上旅遊平台 (OTA)",
+    "description": "旅遊業涉及大量的外部 API 串接 (機票 GDS、飯店 PMS)。你需要處理複雜的庫存同步與訂單狀態機。",
+    "responsibilities": [
+      "整合 Amadeus/Sabre 等航空訂位系統 GDS API。",
+      "設計高併發的搶票/訂房系統。",
+      "維護訂單狀態機 (Finite State Machine)。",
+      "處理多幣別與時區轉換問題。"
+    ],
+    "requirements": {
+      "must_have": [
+        "熟悉 Python 與 XML/SOAP 協定 (許多舊旅遊系統仍使用)。",
+        "熟悉 State Machine 設計模式。",
+        "熟悉 Redis 分散式鎖 (Distributed Lock) 防止超賣。",
+        "熟悉 Celery 處理訂單逾時取消邏輯。"
+      ],
+      "nice_to_have": [
+        "熟悉 Elasticsearch 搜尋旅遊商品。",
+        "有高併發搶購系統經驗。",
+        "了解 DDD (Domain-Driven Design)。"
+      ]
+    },
+    "culture_fit": [
+      "抗壓性強 (連假前夕流量高峰)。",
+      "邏輯清晰，能處理跨系統的資料不一致。"
+    ]
+  },
+  {
+    "id": "JD_023",
+    "role": "MLOps Engineer",
+    "company_type": "AI 模型服務化公司",
+    "description": "這不是資料科學家職位，而是專注於「模型落地」。你需要將訓練好的模型打包成 API，並監控其效能。",
+    "responsibilities": [
+      "使用 Python (FastAPI) 包裝 ML 模型 (TensorFlow/PyTorch)。",
+      "建置 Kubeflow 或 MLflow 流水線。",
+      "優化模型推論速度 (Quantization, TensorRT)。",
+      "監控模型與資料的漂移 (Data Drift)。"
+    ],
+    "requirements": {
+      "must_have": [
+        "精通 Python 與 Docker/K8s。",
+        "熟悉 Model Serving 工具 (Triton, TensorFlow Serving, TorchServe)。",
+        "了解基本的 ML 流程 (Train, Val, Test)。",
+        "熟悉 Prometheus/Grafana 監控 API Metrics。"
+      ],
+      "nice_to_have": [
+        "熟悉 GPU 資源調度。",
+        "具備 Feature Store (如 Feast) 建置經驗。",
+        "熟悉 AWS SageMaker。"
+      ]
+    },
+    "culture_fit": [
+      "喜歡做 Infrastructure 與自動化。",
+      "能與 Data Scientist 順暢溝通。"
+    ]
+  },
+  {
+    "id": "JD_024",
+    "role": "High Frequency Trading (HFT) Developer",
+    "company_type": "量化交易團隊 (Prop Shop)",
+    "description": "我們追求極致速度。Python 主要用於策略原型開發、回測系統以及非延遲敏感的周邊工具。你需要對底層運作非常了解。",
+    "responsibilities": [
+      "開發量化策略的回測系統 (Backtesting System)。",
+      "使用 Pandas/NumPy 進行高效能數據分析。",
+      "串接 C++ 撰寫的核心交易引擎 (Python C Extension)。",
+      "清洗與整理歷史 Tick Data。"
+    ],
+    "requirements": {
+      "must_have": [
+        "精通 Python 與 NumPy/Pandas 效能優化。",
+        "熟悉 C/C++ 與 Python 的介接 (pybind11, Cython)。",
+        "熟悉 Linux 系統調校。",
+        "具備統計學基礎。"
+      ],
+      "nice_to_have": [
+        "熟悉 Shared Memory 應用。",
+        "有 FPGA 開發經驗。",
+        "了解金融衍生性商品。"
+      ]
+    },
+    "culture_fit": [
+      "菁英主義，智力密集型環境。",
+      "結果導向 (PnL talks)。"
+    ]
+  },
+  {
+    "id": "JD_025",
+    "role": "Backend Team Lead (Python)",
+    "company_type": "中型軟體公司 (擴張期)",
+    "description": "你需要帶領 5-8 人的後端團隊。除了寫 Code，更重要的是架構決策、代碼審查以及團隊成員的成長。",
+    "responsibilities": [
+      "負責後端整體架構設計與技術選型。",
+      "主導 Code Review 與技術分享會。",
+      "解決團隊遇到的技術難點。",
+      "與 PM 溝通需求可行性與排程。"
+    ],
+    "requirements": {
+      "must_have": [
+        "7 年以上 Python 開發經驗，2 年以上帶人經驗。",
+        "精通微服務架構與 Event-Driven Architecture。",
+        "具備大規模系統設計 (System Design) 能力。",
+        "熟悉 AWS/GCP 雲端架構成本控管。"
+      ],
+      "nice_to_have": [
+        "有從 0 到 1 搭建團隊的經驗。",
+        "熟悉 Scrum/Kanban 敏捷管理。",
+        "具備多元技術棧 (Polyglot) 視野。"
+      ]
+    },
+    "culture_fit": [
+      "具備 Servant Leadership (僕人式領導) 精神。",
+      "樂於培育新人 (Mentoring)。"
+    ]
+  },
+  {
+    "id": "JD_026",
+    "role": "Python Engineer (GIS/Map Data)",
+    "company_type": "地圖資訊服務公司",
+    "description": "專注於處理地理空間數據 (Geospatial Data)。你需要處理地圖圖磚 (Tiles)、路徑規劃以及空間分析。",
+    "responsibilities": [
+      "開發圖磚伺服器 (Tile Server)。",
+      "處理向量地圖數據 (GeoJSON, Shapefile)。",
+      "優化空間查詢索引 (R-Tree)。",
+      "整合 OpenStreetMap 數據。"
+    ],
+    "requirements": {
+      "must_have": [
+        "熟悉 Python 與 GeoDjango。",
+        "精通 PostGIS 資料庫操作。",
+        "熟悉 GDAL/OGR 函式庫。",
+        "了解投影座標系統 (Coordinate Systems) 轉換。"
+      ],
+      "nice_to_have": [
+        "熟悉 Mapbox 或 Leaflet 前端應用。",
+        "有大數據空間分析經驗 (GeoSpark)。",
+        "了解 3D 地圖數據處理。"
+      ]
+    },
+    "culture_fit": [
+      "對地圖與空間數據有興趣。",
+      "注重細節 (經緯度差一點就差很多)。"
+    ]
+  }
+]

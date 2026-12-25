@@ -1,0 +1,362 @@
+[
+  {
+    "id": "Tech_001",
+    "category": "Python Core (語言特性)",
+    "difficulty": "Junior/Mid",
+    "question": "請解釋 Python 中的 Mutable Default Argument（可變預設參數）陷阱是什麼？",
+    "reference_answer": "Python 的預設參數是在『函數定義時』被評估並建立的，而不是在每次呼叫時。如果將 List 或 Dictionary 等可變物件設為預設值，這個物件會在所有函數呼叫間共享。正確做法是將預設值設為 None，並在函數內判斷。",
+    "key_concepts": ["Function definition time", "Mutable objects", "Shared state", "None check"],
+    "missing_points_trigger": "如果求職者只說『會出錯』但沒解釋『定義時建立』的原理，請追問：『你知道這個物件是在什麼時候被建立的嗎？』"
+  },
+  {
+    "id": "Tech_002",
+    "category": "Python Core (進階語法)",
+    "difficulty": "Mid",
+    "question": "什麼是 Decorator（裝飾器）？請舉一個你在實際專案中使用的例子。",
+    "reference_answer": "Decorator 是一種 Design Pattern，本質上是一個 High-order function，接收一個函數作為輸入並回傳一個新的函數，用於在不修改原函數代碼的情況下擴充功能。常見應用：登入驗證 (@login_required)、Log紀錄、效能計時、Transaction 管理。",
+    "key_concepts": ["Higher-order function", "Wrapper", "@wraps", "Authentication/Logging"],
+    "missing_points_trigger": "若未提到 @wraps (保留原函數 Metadata)，請追問：『使用裝飾器後，原函數的 __name__ 和 docstring 會發生什麼事？』"
+  },
+  {
+    "id": "Tech_003",
+    "category": "Python Core (記憶體管理)",
+    "difficulty": "Mid/Senior",
+    "question": "Python 的 Generator（生成器）與 Iterator（迭代器）有什麼差別？為什麼要使用 Generator？",
+    "reference_answer": "Generator 是一種特殊的 Iterator，透過 `yield` 關鍵字實作。最大優勢是『Lazy Evaluation（惰性求值）』，它不會一次將所有資料載入記憶體，而是用一筆產一筆，非常適合處理大數據或無限串流。",
+    "key_concepts": ["yield", "Lazy evaluation", "Memory efficiency", "StopIteration"],
+    "missing_points_trigger": "若未強調記憶體優勢，請追問：『如果要處理一個 10GB 的 Log 檔案，你會選擇用 List 還是 Generator？為什麼？』"
+  },
+  {
+    "id": "Tech_004",
+    "category": "Concurrency (併發)",
+    "difficulty": "Senior",
+    "question": "請解釋 Python 的 GIL (Global Interpreter Lock) 是什麼？它對多執行緒 (Multi-threading) 有什麼影響？",
+    "reference_answer": "GIL 是一個互斥鎖，確保 CPython 直譯器同一時間只能執行一個執行緒的 Bytecode。這導致 Python 的多執行緒無法利用多核心 CPU 進行平行運算 (Parallelism)，對 CPU-bound 任務無效，但對 IO-bound 任務（如爬蟲、API 請求）仍然有效。解決方案包含使用 Multiprocessing 或 C Extensions。",
+    "key_concepts": ["Mutex", "CPU-bound vs IO-bound", "One thread at a time", "Multiprocessing"],
+    "missing_points_trigger": "如果求職者說『Python 不能做多工』，這是錯誤觀念。請引導：『在 IO 密集的場景下（例如爬蟲），Threading 真的沒用嗎？』"
+  },
+  {
+    "id": "Tech_005",
+    "category": "Database (ORM)",
+    "difficulty": "Mid",
+    "question": "在使用 Django ORM 或 SQLAlchemy 時，什麼是 N+1 Query 問題？如何解決？",
+    "reference_answer": "當查詢一個列表後，又在迴圈中逐一查詢關聯物件（Foreign Key），會導致產生 1 次主查詢 + N 次子查詢，嚴重拖慢效能。解決方法是使用 Eager Loading，例如 Django 的 `select_related` (Join) 或 `prefetch_related` (In)。",
+    "key_concepts": ["Performance bottleneck", "Loop query", "Eager loading", "select_related/prefetch_related"],
+    "missing_points_trigger": "請追問：『select_related 和 prefetch_related 底層的 SQL 實作有什麼不同？（Join vs Subquery/In）』"
+  },
+  {
+    "id": "Tech_006",
+    "category": "Database (SQL)",
+    "difficulty": "Mid",
+    "question": "資料庫的 Transaction（交易）有哪四大特性 (ACID)？請分別解釋。",
+    "reference_answer": "Atomicity (原子性)：操作要嘛全做要嘛全不做。Consistency (一致性)：交易前後資料需符合約束。Isolation (隔離性)：多個交易互不干擾。Durability (持久性)：交易確認後資料永久保存。",
+    "key_concepts": ["Atomicity", "Consistency", "Isolation", "Durability", "Rollback"],
+    "missing_points_trigger": "若回答正確，可進階追問：『你知道資料庫的 Isolation Levels 嗎？Dirty Read 是什麼？』"
+  },
+  {
+    "id": "Tech_007",
+    "category": "Database (Indexing)",
+    "difficulty": "Mid/Senior",
+    "question": "資料庫的 Index（索引）原理是什麼？建立索引有什麼缺點？",
+    "reference_answer": "索引通常使用 B-Tree 或 Hash 結構，透過空間換取時間，加快查詢速度。缺點是：1. 佔用磁碟空間。2. 會降低 Write/Update/Delete 的速度，因為每次變動資料都要更新索引結構。",
+    "key_concepts": ["B-Tree", "Space vs Time", "Write performance penalty", "Left-most prefix rule"],
+    "missing_points_trigger": "請追問：『如果我在 (A, B) 兩個欄位建了聯合索引，只查詢 B 欄位會用到索引嗎？（最左前綴原則）』"
+  },
+  {
+    "id": "Tech_008",
+    "category": "API Design",
+    "difficulty": "Junior/Mid",
+    "question": "RESTful API 的核心概念是什麼？GET 和 POST 有什麼區別？",
+    "reference_answer": "REST 是基於資源 (Resource) 的架構風格。GET 用於獲取資料，是 Idempotent (冪等) 且可被快取的，參數在 URL 中。POST 用於建立資源，非冪等，資料在 Body 中。REST 其他特性包含 Stateless (無狀態)、Layered System。",
+    "key_concepts": ["Resource-based", "Idempotency", "Stateless", "URL parameters vs Body"],
+    "missing_points_trigger": "請追問：『PUT 和 PATCH 的差別是什麼？』"
+  },
+  {
+    "id": "Tech_009",
+    "category": "Authentication",
+    "difficulty": "Mid",
+    "question": "Session-based 和 Token-based (如 JWT) 的驗證機制有什麼不同？你會如何選擇？",
+    "reference_answer": "Session 將狀態存於 Server 端（記憶體/Redis），Client 存 Session ID，優點是易於控管（可強制登出），缺點是水平擴展較麻煩。JWT 將資訊加密簽章後存在 Client 端，Server 不存狀態 (Stateless)，適合微服務與 Mobile App，缺點是 Token 難以即時撤銷 (Revoke)。",
+    "key_concepts": ["Stateful vs Stateless", "Server-side storage", "Scalability", "Token revocation"],
+    "missing_points_trigger": "針對 JWT 難以撤銷的缺點，追問：『如果使用 JWT，如何實作強制使用者登出的功能？（例如黑名單機制）』"
+  },
+  {
+    "id": "Tech_010",
+    "category": "System Design",
+    "difficulty": "Senior",
+    "question": "如果你的 API 回應變得很慢，你會如何排查與優化？",
+    "reference_answer": "排查順序：1. 查看 Monitoring/Logs 確認是網路、DB 還是 App 層問題。2. 分析 DB Slow Query (Explain)。3. 檢查程式邏輯（是否由 N+1 或複雜運算）。4. 優化策略：加 Index、使用 Cache (Redis)、非同步處理 (Celery)、水平擴展 (Load Balancer)。",
+    "key_concepts": ["Profiling", "Slow Query Log", "Caching", "Asynchronous tasks", "Horizontal Scaling"],
+    "missing_points_trigger": "若只回答『加機器』，請引導：『在加機器之前，我們要如何確定瓶頸不是在資料庫鎖死 (Lock) 或程式碼寫太爛？』"
+  },
+  {
+    "id": "Tech_011",
+    "category": "Python Core",
+    "difficulty": "Junior",
+    "question": "Python 中的 `is` 和 `==` 有什麼差別？",
+    "reference_answer": "`==` 比較的是『值 (Value)』是否相等。`is` 比較的是『記憶體位址 (Identity)』是否相同（是否為同一個物件）。例如 `a = [1]; b = [1]`，`a == b` 為 True，但 `a is b` 為 False。",
+    "key_concepts": ["Value equality", "Reference identity", "Memory address"],
+    "missing_points_trigger": "請追問：『為什麼 `a = 256; b = 256; a is b` 會是 True？（Python 的小整數快取機制）』"
+  },
+  {
+    "id": "Tech_012",
+    "category": "Security",
+    "difficulty": "Mid",
+    "question": "什麼是 SQL Injection？要如何防範？",
+    "reference_answer": "攻擊者透過在輸入欄位中插入惡意 SQL 語法，欺騙資料庫執行未經授權的指令。防範方式：絕對不要使用字串串接 (String Concatenation) 來組 SQL，必須使用 Parameterized Queries (參數化查詢) 或 ORM，讓資料庫將輸入視為純資料而非指令。",
+    "key_concepts": ["Malicious input", "Parameterized queries", "ORM", "Sanitization"],
+    "missing_points_trigger": "請追問：『ORM 一定能 100% 防止 SQL Injection 嗎？什麼情況下 ORM 也會中招？（使用 raw SQL 時）』"
+  },
+  {
+    "id": "Tech_013",
+    "category": "Async/Task Queue",
+    "difficulty": "Mid",
+    "question": "為什麼我們需要 Celery 這樣的 Task Queue？什麼場景適合使用？",
+    "reference_answer": "Celery 用於處理耗時或不需要即時回應的任務，避免阻塞 HTTP Request-Response Cycle。適合場景：寄送 Email、生成報表、圖片轉檔、第三方 API 呼叫。它將任務放入 Message Queue (如 RabbitMQ/Redis)，由 Worker 背景執行。",
+    "key_concepts": ["Asynchronous processing", "Non-blocking", "Message Broker", "Decoupling"],
+    "missing_points_trigger": "請追問：『如果 Celery Worker 掛掉了，任務會不見嗎？這取決於什麼設定？（ACK 機制、Persistence）』"
+  },
+  {
+    "id": "Tech_014",
+    "category": "Python Core",
+    "difficulty": "Mid",
+    "question": "請解釋 Python 的 Context Manager (上下文管理器) 與 `with` 語句的作用。",
+    "reference_answer": "`with` 語句用於簡化資源管理，確保資源在使用後能被正確釋放（如關閉檔案、釋放鎖、斷開資料庫連線），即使發生 Exception 也不例外。實作上需定義 `__enter__` (設定資源) 與 `__exit__` (清理資源) 方法。",
+    "key_concepts": ["Resource management", "Exception handling", "__enter__/__exit__", "Cleanup"],
+    "missing_points_trigger": "請追問：『如果不使用 with，我們通常要用什麼語法結構來確保資源釋放？（try...finally）』"
+  },
+  {
+    "id": "Tech_015",
+    "category": "Testing",
+    "difficulty": "Mid",
+    "question": "Unit Test (單元測試) 和 Integration Test (整合測試) 有什麼不同？在 Python 中你會如何 Mock 外部依賴？",
+    "reference_answer": "單元測試針對最小功能單位（如函數），不依賴外部系統；整合測試驗證多個模組或與資料庫/API 的協作。Python 使用 `unittest.mock` 庫，透過 `@patch` 裝飾器將外部依賴（如 `requests.get` 或 DB 呼叫）替換成假物件，以隔離測試環境。",
+    "key_concepts": ["Isolation", "Mocking", "unittest.mock", "Dependency"],
+    "missing_points_trigger": "請追問：『為什麼我們不建議在單元測試中真的去連資料庫？（速度慢、資料汙染、環境依賴）』"
+  },
+  {
+    "id": "Tech_016",
+    "category": "Redis/Caching",
+    "difficulty": "Mid",
+    "question": "Redis 有哪些常用的資料結構？請舉例它們的應用場景。",
+    "reference_answer": "1. String: 快取 HTML 片段或 Session。2. List: 簡單的 Message Queue。3. Set: 儲存不重複資料（如按讚的用戶 ID）。4. Hash: 儲存物件屬性。5. Sorted Set (ZSet): 排行榜系統。",
+    "key_concepts": ["Key-Value store", "Data structures", "Leaderboard", "Caching"],
+    "missing_points_trigger": "請追問：『Redis 的資料是存放在記憶體還是硬碟？如果斷電會怎樣？（RDB/AOF 持久化機制）』"
+  },
+  {
+    "id": "Tech_017",
+    "category": "Web Framework",
+    "difficulty": "Mid",
+    "question": "什麼是 Middleware (中介軟體)？在 Django/FastAPI 中通常用來做什麼？",
+    "reference_answer": "Middleware 是介於 Web Server 與 View/Handler 之間的一層 Hook。它可以在 Request 到達 View 之前預處理（如解析 Token），或在 Response 回傳給 Client 之前加工（如加上 CORS Header）。常用於 Authentication, Logging, CORS, Gzip 壓縮。",
+    "key_concepts": ["Request/Response lifecycle", "Hooks", "Cross-cutting concerns", "Global processing"],
+    "missing_points_trigger": "請追問：『如果 Middleware 拋出了 Exception，通常會發生什麼事？』"
+  },
+  {
+    "id": "Tech_018",
+    "category": "System Design",
+    "difficulty": "Senior",
+    "question": "CAP Theorem 是什麼？在分散式系統中我們通常如何權衡？",
+    "reference_answer": "CAP 指 Consistency (一致性), Availability (可用性), Partition Tolerance (分區容錯性)。理論上三者不可兼得，且在分散式系統中 P 是必須存在的。因此只能在 CP (強一致，如傳統銀行交易) 與 AP (高可用，如社群網站動態) 之間做選擇。",
+    "key_concepts": ["Consistency", "Availability", "Partition Tolerance", "Trade-off"],
+    "missing_points_trigger": "請追問：『如果選擇了 AP (高可用)，我們要如何解決資料不一致的問題？（最終一致性 Eventual Consistency）』"
+  },
+  {
+    "id": "Tech_019",
+    "category": "Python Core",
+    "difficulty": "Mid",
+    "question": "`*args` 和 `**kwargs` 是什麼意思？",
+    "reference_answer": "`*args` 用於傳遞不定長度的 Positional Arguments，接收後會變成 Tuple。`**kwargs` 用於傳遞不定長度的 Keyword Arguments，接收後會變成 Dictionary。這讓函數設計更具彈性，常用於 Decorator 或繼承父類別方法時。",
+    "key_concepts": ["Variable arguments", "Tuple unpacking", "Dictionary unpacking", "Flexibility"],
+    "missing_points_trigger": "請追問：『呼叫函數時，`func(*mylsit)` 這語法是在做什麼？（Unpacking/解包）』"
+  },
+  {
+    "id": "Tech_020",
+    "category": "DevOps/Container",
+    "difficulty": "Mid",
+    "question": "Docker 和 Virtual Machine (虛擬機) 最大的差別是什麼？為什麼現在後端開發流行用 Docker？",
+    "reference_answer": "VM 模擬硬體並執行完整的 Guest OS，啟動慢且資源佔用大。Docker (Container) 共用 Host OS 的 Kernel，只隔離 Process 與 Filesystem，啟動秒級且輕量。Docker 能確保『開發環境與正式環境一致』，解決 'It works on my machine' 的問題。",
+    "key_concepts": ["OS Kernel sharing", "Lightweight", "Isolation", "Environment consistency"],
+    "missing_points_trigger": "請追問：『Dockerfile 中的 ENTRYPOINT 和 CMD 有什麼差別？』"
+  },
+  {
+    "id": "Tech_021",
+    "category": "AsyncIO (非同步)",
+    "difficulty": "Senior",
+    "question": "Python 的 `asyncio` 是如何運作的？`async def` 和 `await` 到底在做什麼？",
+    "reference_answer": "AsyncIO 基於 Event Loop (事件迴圈) 模型。`async def` 定義一個 Coroutine (協程)，它不會立即執行，而是回傳一個 Coroutine 物件。`await` 用來暫停當前協程的執行，將控制權交還給 Event Loop，直到等待的 IO 操作完成。這讓單一執行緒能高效率處理大量併發 IO。",
+    "key_concepts": ["Event Loop", "Coroutine", "Non-blocking IO", "Cooperative multitasking"],
+    "missing_points_trigger": "請追問：『如果在 async 函式裡面呼叫了一個耗時的傳統阻塞函式（如 `time.sleep` 或沒支援 async 的 DB driver），會發生什麼事？（會卡死整個 Event Loop）』"
+  },
+  {
+    "id": "Tech_022",
+    "category": "Python Core (GC)",
+    "difficulty": "Senior",
+    "question": "Python 的 Garbage Collection (垃圾回收) 機制是如何運作的？",
+    "reference_answer": "主要依賴『Reference Counting (引用計數)』：當物件的引用次數歸零時立即回收。輔助機制是『Generational Garbage Collection (分代回收)』，用來解決『循環引用 (Circular Reference)』的問題，將物件分為三代，存活越久的檢查頻率越低。",
+    "key_concepts": ["Reference Counting", "Circular Reference", "Generational GC", "gc module"],
+    "missing_points_trigger": "請追問：『如果不小心製造了 Memory Leak，通常是因為什麼原因導致 GC 無法回收？（如全域變數、未關閉的連線、循環引用）』"
+  },
+  {
+    "id": "Tech_023",
+    "category": "Security (CSRF)",
+    "difficulty": "Mid",
+    "question": "什麼是 CSRF (跨站請求偽造)？後端如何防禦？",
+    "reference_answer": "攻擊者誘導使用者在已登入的狀態下，去點擊惡意連結，利用使用者的 Cookie 向後端發送非自願的請求（如轉帳）。防禦方式：1. 使用 CSRF Token（Server 產生的隨機碼，Form 提交時需帶上）。2. 檢查 Referer 標頭。3. 設定 Cookie 的 SameSite 屬性為 Strict 或 Lax。",
+    "key_concepts": ["Forged request", "Cookie authentication", "CSRF Token", "SameSite"],
+    "missing_points_trigger": "請追問：『如果我們的 API 是純粹基於 JWT (Authorization Header) 而不使用 Cookie 做驗證，還需要防範 CSRF 嗎？（通常不需要，因為瀏覽器不會自動帶上 Header）』"
+  },
+  {
+    "id": "Tech_024",
+    "category": "Architecture (SOLID)",
+    "difficulty": "Senior",
+    "question": "請解釋 SOLID 原則中的 'S' (單一職責原則) 和 'D' (依賴反轉原則) 在後端開發中的應用。",
+    "reference_answer": "SRP (Single Responsibility)：一個 Class 或 Module 應該只有一個改變的理由（例如 Service 層只處理邏輯，不直接操作 DB）。DIP (Dependency Inversion)：高層模組不應依賴低層模組，兩者都應依賴抽象介面。應用：透過 Dependency Injection (DI) 注入 DB 連線或 Repository，方便測試與替換實作。",
+    "key_concepts": ["Decoupling", "Interface/Abstraction", "Dependency Injection", "Maintainability"],
+    "missing_points_trigger": "請追問：『在 FastAPI 中，Depends() 是如何體現依賴反轉的概念？』"
+  },
+  {
+    "id": "Tech_025",
+    "category": "Network (HTTP)",
+    "difficulty": "Junior",
+    "question": "HTTP Status Code 401 和 403 有什麼差別？",
+    "reference_answer": "401 (Unauthorized) 代表『身分未驗證』，即使用者沒登入或 Token 無效，通常隱含『請去登入』的意思。403 (Forbidden) 代表『身分已驗證但權限不足』，例如一般會員想存取管理員頁面，伺服器知道你是誰，但拒絕你的請求。",
+    "key_concepts": ["Authentication vs Authorization", "Identity", "Permission"],
+    "missing_points_trigger": "請追問：『那 301 (Moved Permanently) 和 302 (Found/Temporary Redirect) 對 SEO 有什麼不同的影響？』"
+  },
+  {
+    "id": "Tech_026",
+    "category": "Data Validation",
+    "difficulty": "Mid",
+    "question": "Python 的 `Dataclasses` 和 `Pydantic` 有什麼不同？為什麼 FastAPI 選擇用 Pydantic？",
+    "reference_answer": "`Dataclasses` 是標準庫，主要用於簡化 Class 定義，但不會在執行時強制檢查型別。`Pydantic` 專注於『資料解析與驗證』，它會在執行時強制轉型並驗證數據（如確保 JSON 輸入符合 Schema）。FastAPI 用它來自動處理 Request Body 驗證與 OpenAPI 文件生成。",
+    "key_concepts": ["Type checking", "Runtime validation", "Parsing", "Schema definition"],
+    "missing_points_trigger": "請追問：『如果 Pydantic 驗證失敗，會拋出什麼錯誤？這對 API 回傳有什麼幫助？（ValidationError，可轉為 422 錯誤）』"
+  },
+  {
+    "id": "Tech_027",
+    "category": "Database (Scaling)",
+    "difficulty": "Senior",
+    "question": "資料庫的 Sharding (分片) 和 Partitioning (分區) 有什麼區別？",
+    "reference_answer": "Partitioning 通常指在『同一個資料庫實例』中，將大表拆分成小表（如按時間分區）。Sharding 是『水平擴展 (Horizontal Scaling)』，將資料分散儲存在『多個不同的資料庫實例/機器』上。Sharding 複雜度更高，涉及跨節點查詢與分散式交易問題。",
+    "key_concepts": ["Horizontal Scaling", "Single instance vs Multiple instances", "Data distribution"],
+    "missing_points_trigger": "請追問：『實作 Sharding 時，我們要如何選擇 Shard Key？如果選錯會有什麼後果？（資料傾斜 Data Skew）』"
+  },
+  {
+    "id": "Tech_028",
+    "category": "Protocol (Real-time)",
+    "difficulty": "Mid",
+    "question": "HTTP 是無狀態的，如果我們要實作『即時聊天室』，你會使用什麼技術？為什麼？",
+    "reference_answer": "首選 WebSocket。它建立在 TCP 上，提供全雙工 (Full-duplex) 通訊，Server 可以主動推播訊息給 Client，不需要像 HTTP Polling 那樣一直詢問，延遲低且節省頻寬。替代方案還有 Server-Sent Events (SSE)，適合單向推播。",
+    "key_concepts": ["WebSocket", "Full-duplex", "Polling vs Push", "Persistent connection"],
+    "missing_points_trigger": "請追問：『WebSocket 連線是持久的，這對伺服器的負載會有什麼挑戰？（連線數上限、Stateful Server 擴展困難）』"
+  },
+  {
+    "id": "Tech_029",
+    "category": "Python Core (Typing)",
+    "difficulty": "Mid",
+    "question": "Python 是動態型別語言，為什麼現在很多專案都要寫 Type Hinting (型別提示)？",
+    "reference_answer": "Type Hinting 雖不影響執行，但能：1. 提升程式碼可讀性（當作文件）。2. 配合 IDE 提供更好的 Autocomplete。3. 配合 Mypy 等工具進行靜態代碼分析 (Static Analysis)，在執行前抓出型別錯誤。4. 讓 Pydantic/FastAPI 等框架進行自動驗證。",
+    "key_concepts": ["Readability", "Static Analysis", "Mypy", "IDE support"],
+    "missing_points_trigger": "請追問：『`List[str]` 和 `Tuple[str, int]` 在含義上有什麼區別？（List 長度可變但通常型別一致，Tuple 長度固定且位置對應型別）』"
+  },
+  {
+    "id": "Tech_030",
+    "category": "Security (XSS)",
+    "difficulty": "Mid",
+    "question": "什麼是 XSS (跨站腳本攻擊)？Stored XSS 和 Reflected XSS 有什麼不同？",
+    "reference_answer": "XSS 是攻擊者在網頁中注入惡意 JavaScript 腳本，竊取 Cookie 或 Session。Reflected XSS 是將惡意腳本藏在 URL 參數中，誘使受害者點擊；Stored XSS 是將惡意腳本存入資料庫（如留言板），所有瀏覽該頁面的人都會中招。防禦核心是 Output Encoding (輸出編碼)。",
+    "key_concepts": ["Malicious Script", "Cookie theft", "Input Validation", "Output Encoding/Escaping"],
+    "missing_points_trigger": "請追問：『現代前端框架如 React/Vue 如何幫助防範 XSS？（自動 Escape 變數內容）』"
+  },
+  {
+    "id": "Tech_031",
+    "category": "Database (Design)",
+    "difficulty": "Mid",
+    "question": "什麼是 Soft Delete (軟刪除)？在設計 DB Schema 時如何實作？",
+    "reference_answer": "軟刪除指不直接執行 SQL DELETE 移除資料，而是透過標記欄位（如 `is_deleted=True` 或 `deleted_at=Timestamp`）將資料隱藏。優點是資料可恢復 (Restore) 且保留歷史紀錄。缺點是所有查詢都要記得加 `WHERE is_deleted=False`，且 Unique Index 處理較麻煩。",
+    "key_concepts": ["Data recovery", "Audit trail", "Flag column", "Query complexity"],
+    "missing_points_trigger": "請追問：『如果使用了軟刪除，Unique Constraint (如 email 唯一) 會有什麼問題？（刪除的使用者 email 會卡住無法註冊新的）』"
+  },
+  {
+    "id": "Tech_032",
+    "category": "Python Core (Functional)",
+    "difficulty": "Junior/Mid",
+    "question": "Python 的 List Comprehension (列表推導式) 和 `map`/`filter` 函式有什麼區別？你傾向用哪個？",
+    "reference_answer": "List Comprehension 是 Python 的語法糖，可讀性通常較高，且因為底層優化，速度通常比 `map` 快一點。`map`/`filter` 是函數式編程風格，回傳 Iterator（省記憶體）。Python 社群通常偏好 List Comprehension，除非需要惰性求值 (Lazy Evaluation)。",
+    "key_concepts": ["Readability", "Syntactic sugar", "Performance", "Pythonic"],
+    "missing_points_trigger": "請追問：『請將 `numbers = [1, 2, 3]` 變為 `[2, 4, 6]` 分別用兩種方式寫出來。』"
+  },
+  {
+    "id": "Tech_033",
+    "category": "Security (Cryptography)",
+    "difficulty": "Mid",
+    "question": "在資料庫儲存使用者密碼時，為什麼不能存明碼？什麼是 Salt (鹽)？",
+    "reference_answer": "存明碼若資料庫外洩，所有帳號都會被盜。必須使用雜湊函式 (Hashing) 如 bcrypt/Argon2。Salt 是一個隨機字串，在雜湊前加到密碼上，目的是防止 Rainbow Table (彩虹表) 攻擊，確保即使兩個使用者密碼相同，存入的 Hash 值也不同。",
+    "key_concepts": ["Hashing vs Encryption", "Rainbow Table", "Bcrypt/Argon2", "One-way function"],
+    "missing_points_trigger": "請追問：『MD5 或 SHA-256 適合用來存密碼嗎？為什麼？（不適合，運算速度太快，容易被暴力破解）』"
+  },
+  {
+    "id": "Tech_034",
+    "category": "DevOps (CI/CD)",
+    "difficulty": "Mid",
+    "question": "什麼是 CI/CD (持續整合/持續部署)？它解決了什麼問題？",
+    "reference_answer": "CI (Continuous Integration) 指頻繁將程式碼合併回主分支，並自動執行測試，及早發現整合錯誤。CD (Continuous Delivery/Deployment) 指自動化將程式碼部署到測試或生產環境。它們解決了手動部署易出錯、整合地獄 (Integration Hell) 以及交付週期過長的問題。",
+    "key_concepts": ["Automation", "Pipeline", "Fast feedback loop", "Quality assurance"],
+    "missing_points_trigger": "請追問：『在 CI Pipeline 中，通常會包含哪些步驟？（Linting, Unit Test, Build Docker Image 等）』"
+  },
+  {
+    "id": "Tech_035",
+    "category": "Architecture",
+    "difficulty": "Senior",
+    "question": "微服務 (Microservices) 架構與單體 (Monolith) 架構相比，有什麼優缺點？",
+    "reference_answer": "微服務優點：技術堆疊靈活、服務可獨立擴展 (Scale)、故障隔離。缺點：分散式系統複雜度高（網路延遲、資料一致性難題）、維運與部署成本高、除錯困難 (Debugging/Tracing)。單體架構初期開發快、簡單，但後期維護與擴展困難。",
+    "key_concepts": ["Scalability", "Complexity", "Distributed System", "Deployment overhead"],
+    "missing_points_trigger": "請追問：『如果公司只有 3 個後端工程師，你會建議用微服務嗎？（通常不建議，Over-engineering）』"
+  },
+  {
+    "id": "Tech_036",
+    "category": "Database (Performance)",
+    "difficulty": "Mid/Senior",
+    "question": "為什麼我們需要 Database Connection Pool (連線池)？",
+    "reference_answer": "建立資料庫連線 (TCP Handshake + Authentication) 是非常昂貴且耗時的操作。Connection Pool 預先建立並維護一組連線，當 App 需要查 DB 時直接借用，用完歸還而非關閉。這能大幅降低 Latency 並減少資料庫伺服器的連線負載。",
+    "key_concepts": ["Resource reuse", "TCP handshake cost", "Latency reduction", "Pool size limit"],
+    "missing_points_trigger": "請追問：『如果 Pool Size 設定太小或太大會發生什麼事？（太小：Blocking 等待連線；太大：耗盡 DB 資源）』"
+  },
+  {
+    "id": "Tech_037",
+    "category": "Network (Security)",
+    "difficulty": "Mid",
+    "question": "HTTPS 也是基於 HTTP，它是如何保證傳輸安全的？簡述 SSL/TLS Handshake。",
+    "reference_answer": "HTTPS 使用 TLS 協定加密傳輸。Handshake 過程：1. Client Hello (支援的演算法)。2. Server Hello (回傳憑證 Public Key)。3. Client 驗證憑證，產生隨機 Session Key，並用 Server 的 Public Key 加密傳給 Server。4. 雙方後續通訊改用這個 Session Key 進行對稱式加密 (Symmetric Encryption)。",
+    "key_concepts": ["Public/Private Key", "Symmetric vs Asymmetric Encryption", "Certificate Authority (CA)", "Man-in-the-middle attack"],
+    "missing_points_trigger": "請追問：『為什麼 Handshake 後要改用對稱式加密 (Symmetric)？（非對稱加密太慢，對稱式效率高）』"
+  },
+  {
+    "id": "Tech_038",
+    "category": "Python Core (Meta)",
+    "difficulty": "Senior",
+    "question": "Python 中的 Metaclass (元類別) 是什麼？有哪些應用場景？",
+    "reference_answer": "Metaclass 是『類別的類別』，用來控制類別的建立過程 (Class Creation)。一般物件是 Class 的實例，而 Class 本身是 Metaclass 的實例 (預設是 `type`)。應用：ORM (如 Django Models) 自動將 Class 屬性轉為 DB 欄位定義、強制檢查 Class 是否符合某些介面規範。",
+    "key_concepts": ["Class of a class", "Interception", "__new__ vs __init__", "ORM magic"],
+    "missing_points_trigger": "請追問：『`__new__` 和 `__init__` 在類別建立時的執行順序與職責區別？』"
+  },
+  {
+    "id": "Tech_039",
+    "category": "Web Security",
+    "difficulty": "Mid",
+    "question": "什麼是 Rate Limiting (速率限制)？常見的演算法有哪些？",
+    "reference_answer": "Rate Limiting 用於限制 Client 在單位時間內的請求次數，防止暴力破解或 DDoS，保護 Server 資源。常見演算法：1. Token Bucket (權杖桶 - 允許突發流量)。2. Leaky Bucket (漏桶 - 平滑流量)。3. Fixed Window (固定視窗)。4. Sliding Window (滑動視窗)。",
+    "key_concepts": ["API Protection", "DDoS prevention", "Token Bucket", "Redis implementation"],
+    "missing_points_trigger": "請追問：『如果要實作一個分散式的 Rate Limiter (多台 Server 共用)，通常會把計數器存在哪？（Redis/Memcached）』"
+  },
+  {
+    "id": "Tech_040",
+    "category": "Python Core (Lib)",
+    "difficulty": "Junior/Mid",
+    "question": "在 Python 中處理時間，為什麼建議用 `datetime` 模組的 `timezone` 而不是直接存 Local Time？",
+    "reference_answer": "存 Local Time 會有日光節約時間 (DST) 和跨時區轉換的混亂問題。最佳實踐是後端與資料庫統一儲存 UTC 時間 (Aware Datetime)，只在呈現給前端使用者時，才轉換為當地的 Local Time。這樣能確保時間計算與比較的準確性。",
+    "key_concepts": ["UTC", "Naive vs Aware Datetime", "Timezone handling", "ISO 8601"],
+    "missing_points_trigger": "請追問：『什麼是 Naive Datetime 和 Aware Datetime 的差別？』"
+  }
+]
