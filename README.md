@@ -2,7 +2,8 @@
 
 以 RAG 檢索增強與兩階段思維鏈（CoT）打造的 AI 面試官。以「Python 後端工程師」職缺為情境，依題庫查核求職者的回答、即時評分，並根據回答內容深入追問。
 
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![Colab](https://img.shields.io/badge/Run%20on-Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)
 ![LangChain](https://img.shields.io/badge/LangChain-1.x-1C3C3C)
 ![FAISS](https://img.shields.io/badge/Vector%20DB-FAISS-0467DF)
 ![Gradio](https://img.shields.io/badge/UI-Gradio-F97316)
@@ -80,7 +81,7 @@ git clone https://github.com/HaoYuuu/rag-interview-simulator.git
 3. 程式會自動從 Google Drive 下載 `faiss_db.zip` 並載入
 4. 點擊輸出中的 Gradio 公開連結（`*.gradio.live`），即可開始面試
 
-> 若執行到載入嵌入模型時出現 numpy 相關錯誤，請「重新啟動工作階段」後再全部執行一次（程式會安裝 `numpy<2.0`，需重啟才會生效）。
+> 安裝套件後若出現匯入錯誤或套件版本衝突，請「重新啟動工作階段」後再全部執行一次。
 
 ### 3. 使用方式
 
@@ -94,7 +95,7 @@ git clone https://github.com/HaoYuuu/rag-interview-simulator.git
 2. 將題庫檔案（`.txt`、`.pdf`、`.docx`）上傳到 `uploaded_docs/`
 3. 全部執行，下載產生的 `faiss_db.zip`
 4. 上傳到 Google Drive，設為「知道連結的任何人可檢視」
-5. 將 `interview_simulator.ipynb` 中的 `GDRIVE_PUBLIC_URL` 換成新連結
+5. 將 `interview_simulator.ipynb` 中 gdown 那一格的檔案 ID（`!gdown -O faiss_db.zip <檔案 ID>`）換成新檔案的 ID，也就是分享連結中 `/d/` 與 `/view` 之間的字串
 
 > 不想使用雲端時，可以把本儲存庫的 `data/faiss_db.zip` 直接上傳到 Colab 工作目錄，並略過 gdown 下載那一格。
 > 想直接使用本儲存庫的題庫重建，將 `data/` 中的三個 `.txt` 上傳到 `uploaded_docs/` 即可。
@@ -117,17 +118,17 @@ git clone https://github.com/HaoYuuu/rag-interview-simulator.git
 |---|---|
 | 語言模型 | `openai/gpt-oss-120b`（Groq，透過 `aisuite` 呼叫） |
 | 嵌入模型 | `google/embeddinggemma-300m` |
-| 框架 | LangChain、langchain-community |
+| 框架 | LangChain、langchain-community、langchain-huggingface |
 | 向量資料庫 | FAISS（faiss-cpu） |
 | 介面 | Gradio |
-| 執行環境 | Google Colab、Python 3.12 |
+| 文件載入 | TextLoader、PyPDFLoader、Docx2txtLoader |
+| 執行環境 | Google Colab（套件以安裝當下的最新版為準） |
 
 ## 已知限制
 
 - 輸入框空白時送出，仍會呼叫模型並產生分析
 - 自我介紹等開放題中，條件不符（如年資）可能被歸為「事實錯誤」
 - Writer 偶爾會自行假設求職者的稱呼
-- `build_vector_db.ipynb` 讀取 `.docx` 需另外安裝 `unstructured`（`pip install unstructured`）
 - Gradio 公開連結有效期限為一週，每次重新執行會產生新連結
 
 ## 未來規劃
@@ -136,7 +137,7 @@ git clone https://github.com/HaoYuuu/rag-interview-simulator.git
 - [ ] 空白輸入防呆
 - [ ] 履歷上傳，依個人經歷出題
 - [ ] 讓使用者選定目標職缺
-- [ ] 支援 Gradio 6.0
+- [ ] 將 `theme` 移至 `launch()`，完整支援 Gradio 6.0
 
 ## 作者
 
